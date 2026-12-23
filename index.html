@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Check percentage points, relative change and the reporting window for a brand lift survey. All calculations run locally.">
+<title>Brand lift review · Maestro</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#172f2a;font:16px/1.5 system-ui,sans-serif}main,footer{max-width:1100px;padding:26px;margin:auto}
+header,footer,.row,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #bdcfc3;padding-bottom:14px;font-size:14px}header b{font-size:22px;letter-spacing:-1px}
+a{color:#115c49;text-underline-offset:3px}h1,h2,p{margin:0}h1{font:normal clamp(38px,5vw,63px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:32px 0 12px}
+.intro{font-size:18px;max-width:62ch;color:#405c51}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0 24px}
+form,section{min-width:0;padding:clamp(16px,2.5vw,30px);border-radius:16px}
+form{border:1px solid #cad6ca;background:white}
+h2{font-size:18px;letter-spacing:-.02em}
+button,select,input{font:inherit;color:inherit;background:#fff;border:1px solid #aabcb4;border-radius:8px;padding:10px;min-width:0;width:100%}
+input,select{margin-top:6px}button{cursor:pointer;font-size:14px;width:auto;padding:7px 12px;font-weight:650}
+button:hover{background:#eef4ea}button:focus-visible,a:focus-visible,input:focus,select:focus{outline:3px solid #b27718;outline-offset:2px}
+label{display:block;font-size:14px;margin-top:16px;font-weight:600;min-width:0}input,select{font-size:16px;font-weight:400}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+small,.help{display:block;font-size:14px;color:#52665d;margin-top:12px}
+section{background:#103f37;color:white;overflow-wrap:anywhere}
+section h2,#window{color:#c9f2af}section h2{letter-spacing:.08em;font-size:13px;text-transform:uppercase}
+#points{font:normal clamp(45px,6vw,64px)/1.2 Georgia,serif;letter-spacing:-.035em;display:block;margin-top:12px}
+#equation,.line{font-variant-numeric:tabular-nums}
+#equation{margin-bottom:22px;color:#d0e7e0}.line{padding:11px 0;border-top:1px solid #ffffff45}
+#window{font-weight:650;margin:22px 0 4px}#caution{margin-top:12px}
+#copy{background:#c9f2af;color:#133e32;margin-top:18px;border:0}#copy:hover{background:#ecffdf}
+#fallback{font:inherit;background:#fff;color:#16352f;width:100%;height:140px;margin-top:10px}
+#message{margin:8px 0;color:#ffe3be}.help{max-width:80ch}footer{border-top:1px solid #bdcfc3;font-size:14px;padding-top:18px}
+@media(max-width:830px){.grid{grid-template-columns:1fr}main,footer{padding:18px}.intro{font-size:16px}}
+@media(max-width:480px){.dates{display:block}.split{gap:8px}main,footer{padding:13px}.line{gap:5px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Maestro</b><span>Brand lift review</span></header>
+<h1>Four points or 20%?</h1>
+<p class="intro">Both can describe the same survey. Check the units and the study dates before you share a result.</p>
+<div class="grid">
+<form id="inputs" autocomplete="off">
+<div class="row"><h2>Survey results</h2><button type="reset">Reset example</button></div>
+<div class="split">
+<label>Control (%)<input name="control" value="20" inputmode="decimal" required></label>
+<label>Test (%)<input name="test" value="24" inputmode="decimal" required></label>
+</div>
+<small>Enter the response rates as shown, including trailing zeros. Use up to three decimal places.</small>
+<label>Reported status<select name="status"><option>Unknown</option><option>Lift detected</option><option>Directional lift detected</option><option>No lift detected</option><option>Not Enough Data</option></select></label>
+<div class="dates">
+<label>Study ended (UTC)<input name="end" type="datetime-local" value="2026-12-01T23:59" required></label>
+<label>Report checked (UTC)<input name="asOf" type="datetime-local" value="2026-12-12T12:00" required></label>
+</div>
+<small>The example uses fictional data. Your entries stay in this tab.</small>
+</form>
+<section aria-label="Review" aria-live="polite">
+<h2>Difference in response rates</h2>
+<p id="message" role="alert"></p>
+<div id="results" hidden>
+<strong id="points"></strong><p id="equation"></p>
+<div class="line"><span>Relative change</span><b id="relative"></b></div>
+<div class="line"><span>Rounding range</span><b id="range"></b></div>
+<p id="window"></p><p id="date"></p>
+<p id="caution"></p>
+<button id="copy" type="button">Copy review</button>
+<textarea readonly id="fallback" hidden aria-label="Review text"></textarea>
+</div>
+<noscript>Enable JavaScript to calculate the difference.</noscript>
+</section>
+</div>
+<h2>How to read the range</h2>
+<p class="help">If the control shows 20%, the original rate could be as low as 19.5% or as high as 20.5% after allowing for rounding. The range combines the widest plausible differences between both rates. Try entering 20.0 and 24.0 to see how precision changes it.</p>
+<p class="help">This check assumes rounding to the nearest displayed digit. It measures rounding uncertainty only. Keep the platform’s adjusted estimates, confidence measures and status in your report. Confirm the final result in LinkedIn after the full 15-day window.</p>
+</main>
+<footer><a href="https://maestrogtm.com/linkedin-brand-lift-study/">Read the LinkedIn brand lift guide</a><a href="https://github.com/timkeeeeeen/maestro-lift-review/discussions">Ask a reporting question</a></footer>
+<script type="module" src="./app.mjs"></script>
+</body></html>
